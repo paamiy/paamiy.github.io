@@ -2,135 +2,138 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<link rel="preconnect" href="https://sipandaa.github.io">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kumpulan Aplikasi | Software by Fahmi Yusuf</title>
-<meta name="description" content="Kumpulan aplikasi: SIPANDA, SIBIMTA, dan Monfre Studio.">
-<meta name="theme-color" content="#0f2a3f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f2a3f'/%3E%3Crect x='14' y='14' width='15' height='15' rx='4' fill='%23f2b705'/%3E%3Crect x='35' y='14' width='15' height='15' rx='4' fill='%23fff'/%3E%3Crect x='14' y='35' width='15' height='15' rx='4' fill='%23fff'/%3E%3Crect x='35' y='35' width='15' height='15' rx='4' fill='%233a9b1e'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fahmi Yusuf | Dosen bisnis digital, fotografer, dan pembicara</title>
+<meta name="description" content="Fahmi Yusuf, dosen bisnis digital, fotografer, dan pembicara. Pembuat SIPANDA, SIBIMTA, Autocut Paamiy, dan JagaCuan.">
+<meta property="og:title" content="Fahmi Yusuf">
+<meta property="og:description" content="Dosen bisnis digital, fotografer, dan pembicara">
+<meta property="og:url" content="https://fahmiyusuf.id/">
+<link rel="canonical" href="https://fahmiyusuf.id/">
+<meta name="theme-color" content="#22333b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%2322333b'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='27' font-weight='800' fill='%23fff' text-anchor='middle'%3EFY%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap">
 <style>
-  :root{--ink:#0f2a3f;--mut:#5d6f7f;--line:#e2e8ee;--bg:#f5f7f9;--gold:#f2b705}
-  *{box-sizing:border-box}
-  html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-  a{color:inherit}
-  .wrap{max-width:880px;margin:0 auto;padding:56px 20px 40px}
-  header{margin-bottom:34px}
-  .badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mut);background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 12px 5px 6px}
-  .badge i{width:18px;height:18px;border-radius:6px;background:var(--ink);display:inline-block;position:relative}
-  .badge i::after{content:"";position:absolute;left:4px;top:4px;width:10px;height:10px;border-radius:3px;background:var(--gold)}
-  h1{font-size:clamp(30px,6vw,44px);line-height:1.08;letter-spacing:-.02em;margin:18px 0 10px;font-weight:800}
-  .lead{color:var(--mut);max-width:56ch;margin:0}
-  .grup{margin-top:34px}
-  .grup h2{font-size:14px;font-weight:700;color:var(--mut);margin:0 0 12px;display:flex;align-items:center;gap:10px}
-  .grup h2::after{content:"";flex:1;height:1px;background:var(--line)}
-  .list{display:grid;gap:14px}
-  .app{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;
-       text-decoration:none;position:relative;overflow:hidden;transition:border-color .15s,transform .15s}
-  .app::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
-  .app:hover{border-color:var(--c);transform:translateY(-1px)}
-  .app:focus-visible{outline:3px solid var(--c);outline-offset:2px}
-  .ico{width:64px;height:64px;border-radius:16px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;letter-spacing:.02em;overflow:hidden}
-  .ico img{width:100%;height:100%;object-fit:cover;display:block;background:#fff}
-  .nama{font-size:20px;font-weight:800;line-height:1.2}
-  .kep{font-size:14px;color:var(--mut);margin-top:2px}
-  .desk{font-size:14.5px;margin-top:6px;color:#33495a}
-  .aksi{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
-  .btn{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:14px;font-weight:700;padding:9px 14px;border-radius:10px;background:var(--c);color:#fff;text-decoration:none}
-  .btn.alt{background:transparent;color:var(--c);border:1.5px solid var(--c);padding:7px 12px}
-  .btn svg{width:15px;height:15px}
-  footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-  @media (max-width:620px){
-    .wrap{padding-top:36px}
-    .app{grid-template-columns:52px 1fr;gap:14px;padding:16px}
-    .ico{width:52px;height:52px;border-radius:14px;font-size:18px}
-    .aksi{grid-column:1/-1;flex-direction:row;align-items:stretch}
-    .aksi .btn{flex:1;justify-content:center}
-  }
-  @media (prefers-reduced-motion:reduce){.app{transition:none}.app:hover{transform:none}}
+:root{color-scheme:light dark;--bg:light-dark(#fdfdfe,#182025);--kabut:light-dark(#e6e9ee,#222d34);--ink:light-dark(#1f2b31,#eef2f4);--mut:light-dark(#44525a,#c0ccd2);--tua:#22333b;--tbg:light-dark(#8f4f1b,#e8ad75);--garis:light-dark(#c9a27d,#8d6a49)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Red Hat Text","Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display","Segoe UI",sans-serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h1{font-size:clamp(50px,7.2vw,96px);line-height:.98;font-weight:800;letter-spacing:-.035em}
+h2{font-size:clamp(34px,4.2vw,52px)}
+h3{font-size:clamp(22px,2.1vw,26px);line-height:1.25;letter-spacing:-.01em}
+p{margin:0;max-width:56ch;text-wrap:pretty}
+a{color:inherit}img,svg{display:block}
+:focus-visible{outline:2px solid var(--tbg);outline-offset:4px;border-radius:20px}
+.band{padding:clamp(64px,9vw,132px) max(6vw,22px)}
+.isi{max-width:1140px;margin:0 auto}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0 28px;max-width:1140px;margin:0 auto;padding:20px 0}
+nav b{font:800 23px "Red Hat Display","Segoe UI",sans-serif}
+nav div{display:flex;flex-wrap:wrap;gap:0 28px}
+nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600;font-size:17px}
+nav a:hover,.teks:hover{color:var(--tbg)}
+.hero{background:var(--kabut);padding:0 max(6vw,22px);border-radius:0 0 50% 50%/0 0 90px 90px}
+.hero .isi{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(12px,3vw,36px) 0 clamp(64px,8vw,110px)}
+.peran{font:600 clamp(21px,2.1vw,26px)/1.35 "Red Hat Display","Segoe UI",sans-serif;margin:24px 0 14px;color:var(--tbg)}
+.hero p+p{color:var(--mut);max-width:34em}
+.aksi{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;margin-top:32px}
+.tbl{display:inline-flex;align-items:center;min-height:52px;padding:0 30px;border-radius:26px;font-weight:600;text-decoration:none;background:var(--tua);color:#fff}
+.dark-ok{background:light-dark(#22333b,#eef2f4);color:light-dark(#fff,#1f2b31)}
+.teks{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:7px;text-decoration-thickness:1px}
+.potret{position:relative;max-width:430px;width:100%;justify-self:end}
+.potret::before{content:"";position:absolute;inset:-18px 18px 18px -18px;border:1px solid var(--garis);border-radius:999px 999px 200px 200px}
+.potret img{position:relative;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 50%;border-radius:999px 999px 200px 200px}
+.inisial{position:relative;display:grid;place-items:center;aspect-ratio:3/4;border-radius:999px 999px 200px 200px;background:var(--tua);color:#fff;font:800 clamp(90px,13vw,170px)/1 "Red Hat Display","Segoe UI",sans-serif;letter-spacing:-.05em}
+.besar{font:600 clamp(22px,2.2vw,28px)/1.4 "Red Hat Display","Segoe UI",sans-serif}.besar+p{color:var(--mut);margin-top:-14px}
+.tengah{text-align:center}.tengah p{margin:20px auto 0;color:var(--mut)}
+.dosen .isi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,7vw,110px);align-items:start}
+.dosen+.dosen{padding-top:0}
+.dosen h2+p{margin-top:22px;color:var(--mut)}
+.dosen h3+p{margin-top:8px;color:var(--mut)}
+.alur{display:grid;gap:38px}
+.alur a{color:var(--tbg);text-underline-offset:5px;text-decoration-thickness:1px}
+.bicara{background:var(--tua);color:#fff;border-radius:50% 50% 0 0/110px 110px 0 0;padding-top:clamp(96px,12vw,170px)}
+.bicara .isi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(36px,7vw,100px);align-items:start}
+.bicara h2+p{color:#dbe4e8;margin:20px 0 30px}
+.topik{display:grid;gap:34px;margin:10px 0 28px}
+.topik p{color:#dbe4e8;margin-top:6px}
+.bicara .tbl{background:#fff;color:#22333b}
+.program{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 24px;margin-top:clamp(36px,5vw,60px)}
+.program a{text-decoration:none;display:block}
+.program img{width:min(128px,72%);aspect-ratio:1;object-fit:cover;border-radius:32%;margin:0 auto 20px;background:#fff;box-shadow:0 18px 40px -18px #22333b66}
+.program .lain{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:16px;color:var(--tbg);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.program p{font-size:17px;margin-top:4px;padding:0 6px}
+.tutup{background:var(--kabut);border-radius:50% 50% 0 0/90px 90px 0 0;padding-bottom:36px}
+.tutup .aksi{justify-content:center}
+footer{margin-top:clamp(56px,8vw,110px);font-size:15px;color:var(--mut)}
+@media(max-width:820px){
+ .hero{border-radius:0 0 50% 50%/0 0 44px 44px}.hero .isi,.dosen .isi,.bicara .isi{grid-template-columns:minmax(0,1fr)}
+ .potret{justify-self:center;max-width:330px;margin-top:26px}
+ .bicara{border-radius:50% 50% 0 0/48px 48px 0 0}.tutup{border-radius:50% 50% 0 0/44px 44px 0 0}
+.program{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){nav{justify-content:center}nav div{gap:0 11px;justify-content:center}nav a{font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <span class="badge"><i></i>Software by Fahmi Yusuf</span>
-    <h1>Kumpulan Aplikasi</h1>
-    <p class="lead">Pilih aplikasi yang ingin dibuka. Semua aplikasi berjalan di browser, bisa dibuka dari laptop maupun HP.</p>
-  </header>
-  <main id="daftar"></main>
-  <footer><span>Software by Fahmi Yusuf</span><span id="tahun"></span></footer>
-</div>
-
+<header class="hero">
+<nav><b>Fahmi Yusuf</b><div><a href="#dosen">Dosen</a><a href="#fotografi">Fotografer</a><a href="#pembicara">Pembicara</a><a href="#program">Program</a><a href="#kontak">Kontak</a></div></nav>
+<div class="isi"><div><h1>Fahmi Yusuf</h1>
+<p class="peran">Dosen bisnis digital, fotografer, dan pembicara</p>
+<p>Saya mengajar, memotret, dan membuat program yang membantu pekerjaan sehari-hari di kampus dan usaha kecil.</p>
+<div class="aksi"><a class="tbl dark-ok" href="#pembicara">Undang berbicara</a><a class="teks" href="#dosen">Tentang saya</a></div></div>
+<div class="potret"><div class="inisial" id="foto" aria-hidden="true">FY</div></div></div>
+</header>
+<main>
+<section class="band dosen" id="dosen"><div class="isi"><div><h2>Dosen bisnis digital</h2><p>Kelas saya mempertemukan teori bisnis dengan alat digital yang bisa langsung dicoba mahasiswa.</p></div>
+<div class="alur"><div><h3>Mengajar</h3><p id="mengajar">Bisnis digital.</p></div>
+<div><h3>Meneliti</h3><p>Transformasi digital dan penciptaan nilai bisnis pada UMKM, tinjauan bibliometrik dan sistematis 2022-2026. <a href="https://github.com/paamiy/slr-transformasi-digital-umkm">Lihat data riset</a></p></div>
+<div><h3>Membimbing</h3><p>Bimbingan skripsi dan artikel tercatat rapi lewat SIBIMTA, program yang saya buat sendiri.</p></div></div></div></section>
+<section class="band dosen" id="fotografi"><div class="isi"><div><h2>Fotografer profesional</h2></div><div class="alur"><p class="besar">Memotret melatih saya melihat cahaya, momen, dan detail kecil yang sering terlewat.</p><p id="layanan" hidden></p></div></div></section>
+<section class="band bicara" id="pembicara"><div class="isi"><div><h2>Pembicara</h2><p>Untuk seminar, kuliah tamu, dan pelatihan.</p><a class="tbl" href="#kontak">Ajukan undangan</a></div><div><div class="topik" id="topik"></div></div></div></section>
+<section class="band" id="program"><div class="isi tengah"><h2>Program yang saya buat</h2><div class="program" id="daftar"></div></div></section>
+<section class="band tutup" id="kontak"><div class="isi tengah"><h2>Mari berbincang</h2><p>Untuk undangan bicara, sesi foto, atau kerja sama riset.</p>
+<div class="aksi" id="saluran"></div>
+<footer>Fahmi Yusuf, fahmiyusuf.id</footer></div></section>
+</main>
 <script>
+{
 /* =====================================================================
-   DAFTAR APLIKASI
-   Untuk menambah aplikasi baru: salin satu blok { ... }, tempel di bawahnya,
-   lalu ubah isinya. "warna" bebas (kode hex). "ikon" boleh dikosongkan (''),
-   maka yang tampil adalah huruf "singkat".
+   ISI SITUS: ubah bagian ini saja.
+   Kolom yang kosong ('') tidak ditampilkan di halaman.
    ===================================================================== */
-var APLIKASI = [
-  {
-    grup: 'Akademik',
-    nama: 'SIPANDA',
-    kepanjangan: 'Sistem Informasi Penilaian Akademik Dahlan',
-    deskripsi: 'Nilai, presensi, jurnal perkuliahan, dan rekap format Penilaian CC.',
-    link: 'https://sipandaa.github.io/',
-    tombol: 'Panel dosen',
-    link2: 'https://sipandaa.github.io/?mahasiswa',
-    tombol2: 'Portal mahasiswa',
-    ikon: 'https://sipandaa.github.io/sipanda-icon-192.png',
-    singkat: 'SP',
-    warna: '#0b4f9c'
-  },
-  {
-    grup: 'Akademik',
-    nama: 'SIBIMTA',
-    kepanjangan: 'Sistem Informasi Bimbingan Tugas Akhir ITBADLA',
-    deskripsi: 'Bimbingan skripsi dan artikel: logbook, tahapan, dan kartu bimbingan.',
-    link: 'https://sibimta.github.io/',
-    tombol: 'Buka SIBIMTA',
-    link2: '', tombol2: '',
-    ikon: '',
-        ikon: 'data:image/webp;base64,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',
-    singkat: 'SB',
-    warna: '#0d7a5f'
-  },
-  {
-    grup: 'Usaha',
-    nama: 'Monfre Studio',
-    kepanjangan: 'Booking dan antrean foto studio, Lamongan',
-    deskripsi: 'Booking online, cek progres pesanan, dan informasi paket.',
-    link: 'https://monfrestudio.github.io/',
-    tombol: 'Booking',
-    link2: 'https://www.monfrestudio.com/',
-    tombol2: 'Situs studio',
-    ikon: '',
-    ikon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111'/%3E%3Ctext x='32' y='38' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23fff' text-anchor='middle'%3EM%3C/text%3E%3Ctext x='32' y='53' font-family='Segoe UI,Arial,sans-serif' font-size='7.5' font-weight='700' letter-spacing='2' fill='%23d9a441' text-anchor='middle'%3ESTUDIO%3C/text%3E%3C/svg%3E",
-    singkat: 'MS',
-    warna: '#9a3b2f'
-  }
-];
+const DATA = {
+  foto: '',        // nama file foto, misalnya 'foto.jpg'
+  mengajar: '',    // misalnya 'Bisnis Digital dan Basis Data di Kampus X.'
+  layanan: '',     // jenis pemotretan yang dilayani
+  whatsapp: '',    // awali dengan 62, tanpa tanda plus dan spasi
+  email: '',
+  topik: [
+    ['Transformasi digital untuk usaha kecil', 'Langkah yang benar-benar memberi nilai bisnis, menurut riset terbaru.'],
+    ['Foto yang membuat produk dilirik', 'Cahaya, latar, dan penataan dengan alat yang sudah dimiliki peserta.'],
+    ['Membuat aplikasi dari masalah sehari-hari', 'Cerita di balik SIPANDA, SIBIMTA, dan JagaCuan.']
+  ],
+  program: [
+    {nama: 'SIPANDA', ket: 'Nilai dan presensi kampus', ikon: 'ikon/sipanda.webp', link: 'https://sipandaa.github.io/', lain: ['Portal mahasiswa', 'https://sipandaa.github.io/?mahasiswa']},
+    {nama: 'SIBIMTA', ket: 'Bimbingan tugas akhir', ikon: 'ikon/sibimta.webp', link: 'https://sibimta.github.io/'},
+    {nama: 'Autocut Paamiy', ket: 'Editor video mengikuti lagu', ikon: 'ikon/autocut.webp', link: 'https://paamiy.github.io/paamiy-autocut/'},
+    {nama: 'JagaCuan', ket: 'Kalkulator harga jual', ikon: 'ikon/jagacuan.svg', link: 'https://jagacuan.vercel.app'}
+  ]
+};
 /* ===================================================================== */
-
-var PANAH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>';
-function esc(s) { return String(s || '').replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-function inisial(n, a) { if (a && a.singkat) return a.singkat; var p = String(n).trim().split(/\s+/); return (p.length > 1 ? p[0][0] + p[1][0] : n.slice(0, 2)).toUpperCase(); }
-
-var grup = [];
-APLIKASI.forEach(function (a) { if (grup.indexOf(a.grup) < 0) grup.push(a.grup); });
-document.getElementById('daftar').innerHTML = grup.map(function (g) {
-  return '<section class="grup"><h2>' + esc(g) + '</h2><div class="list">' +
-    APLIKASI.filter(function (a) { return a.grup === g; }).map(function (a) {
-      var ico = a.ikon
-        ? '<div class="ico"><img src="' + esc(a.ikon) + '" alt="" onerror="this.parentNode.textContent=\'' + esc(inisial(a.nama, a)) + '\'"></div>'
-        : '<div class="ico">' + esc(inisial(a.nama, a)) + '</div>';
-      return '<div class="app" style="--c:' + esc(a.warna) + '">' + ico +
-        '<div><div class="nama">' + esc(a.nama) + '</div><div class="kep">' + esc(a.kepanjangan) + '</div><div class="desk">' + esc(a.deskripsi) + '</div></div>' +
-        '<div class="aksi"><a class="btn" href="' + esc(a.link) + '" target="_blank" rel="noopener">' + esc(a.tombol || 'Buka') + PANAH + '</a>' +
-        (a.link2 ? '<a class="btn alt" href="' + esc(a.link2) + '" target="_blank" rel="noopener">' + esc(a.tombol2 || 'Buka') + '</a>' : '') +
-        '</div></div>';
-    }).join('') + '</div></section>';
-}).join('');
-document.getElementById('tahun').textContent = new Date().getFullYear();
+const $ = i => document.getElementById(i);
+if (DATA.foto) { const g = new Image(); g.alt = 'Foto Fahmi Yusuf'; g.src = DATA.foto; $('foto').replaceWith(g); }
+if (DATA.mengajar) $('mengajar').textContent = DATA.mengajar;
+if (DATA.layanan) { $('layanan').textContent = DATA.layanan; $('layanan').hidden = false; }
+$('topik').innerHTML = DATA.topik.map(t => `<div><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join('');
+$('daftar').innerHTML = DATA.program.map(p => `<div><a href="${p.link}"><img src="${p.ikon}" alt=""><h3>${p.nama}</h3><p>${p.ket}</p></a>${p.lain ? `<a class="lain" href="${p.lain[1]}">${p.lain[0]}</a>` : ''}</div>`).join('');
+const saluran = [];
+if (DATA.whatsapp) saluran.push(['WhatsApp', 'https://wa.me/' + DATA.whatsapp]);
+if (DATA.email) saluran.push([DATA.email, 'mailto:' + DATA.email]);
+saluran.push(['GitHub', 'https://github.com/paamiy']);
+$('saluran').innerHTML = saluran.map((s, i) => `<a class="${i ? 'teks' : 'tbl dark-ok'}" href="${s[1]}">${s[0]}</a>`).join('');
+}
 </script>
 </body>
 </html>
