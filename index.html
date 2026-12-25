@@ -52,6 +52,14 @@ nav a:hover,.teks:hover{color:var(--tbg)}
 .dosen h3+p{margin-top:8px;color:var(--mut)}
 .alur{display:grid;gap:38px}
 .alur a{color:var(--tbg);text-underline-offset:5px;text-decoration-thickness:1px}
+.karya{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:20px}
+.alur .karya a{color:var(--ink);font-weight:600;line-height:1.45;text-decoration-color:var(--garis)}
+.alur .karya a:hover{color:var(--tbg)}
+.karya span{display:block;margin-top:4px;font-size:16px;line-height:1.5;color:var(--mut)}
+.alur summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-weight:600;color:var(--tbg)}
+.alur summary::after{content:"+";margin-left:10px;font-size:22px;line-height:1}
+.alur details[open] summary::after{content:"-"}
+.dosen .teks{margin-top:18px}
 .bicara{background:var(--tua);color:#fff;border-radius:50% 50% 0 0/110px 110px 0 0;padding-top:clamp(96px,12vw,170px)}
 .bicara .isi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(36px,7vw,100px);align-items:start}
 .bicara h2+p{color:#dbe4e8;margin:20px 0 30px}
@@ -72,13 +80,13 @@ footer{margin-top:clamp(56px,8vw,110px);font-size:15px;color:var(--mut)}
  .bicara{border-radius:50% 50% 0 0/48px 48px 0 0}.tutup{border-radius:50% 50% 0 0/44px 44px 0 0}
 .program{grid-template-columns:1fr 1fr}
 }
-@media(max-width:560px){nav{justify-content:center}nav div{gap:0 11px;justify-content:center}nav a{font-size:14px}}
+@media(max-width:560px){nav{justify-content:center}nav div{gap:0 10px;justify-content:center}nav a{font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header class="hero">
-<nav><b>Fahmi Yusuf</b><div><a href="#dosen">Dosen</a><a href="#fotografi">Fotografer</a><a href="#pembicara">Pembicara</a><a href="#program">Program</a><a href="#kontak">Kontak</a></div></nav>
+<nav><b>Fahmi Yusuf</b><div><a href="#dosen">Dosen</a><a href="#penelitian">Riset</a><a href="#fotografi">Foto</a><a href="#pembicara">Pembicara</a><a href="#program">Program</a><a href="#kontak">Kontak</a></div></nav>
 <div class="isi"><div><h1>Fahmi Yusuf</h1>
 <p class="peran">Dosen bisnis digital, fotografer, dan pembicara</p>
 <p>Saya mengajar, memotret, dan membuat program yang membantu pekerjaan sehari-hari di kampus dan usaha kecil.</p>
@@ -90,6 +98,7 @@ footer{margin-top:clamp(56px,8vw,110px);font-size:15px;color:var(--mut)}
 <div class="alur"><div><h3>Mengajar</h3><p id="mengajar">Bisnis digital.</p></div>
 <div><h3>Meneliti</h3><p>Transformasi digital dan penciptaan nilai bisnis pada UMKM, tinjauan bibliometrik dan sistematis 2022-2026. <a href="https://github.com/paamiy/slr-transformasi-digital-umkm">Lihat data riset</a></p></div>
 <div><h3>Membimbing</h3><p>Bimbingan skripsi dan artikel tercatat rapi lewat SIBIMTA, program yang saya buat sendiri.</p></div></div></div></section>
+<section class="band dosen" id="penelitian"><div class="isi"><div><h2>Penelitian</h2><p>Artikel, buku, dan pengabdian masyarakat yang saya tulis sendiri dan bersama rekan.</p><a class="teks" id="scholar" href="#">Profil Google Scholar</a></div><div class="alur" id="riset"></div></div></section>
 <section class="band dosen" id="fotografi"><div class="isi"><div><h2>Fotografer profesional</h2></div><div class="alur"><p class="besar">Memotret melatih saya melihat cahaya, momen, dan detail kecil yang sering terlewat.</p><p id="layanan" hidden></p></div></div></section>
 <section class="band bicara" id="pembicara"><div class="isi"><div><h2>Pembicara</h2><p>Untuk seminar, kuliah tamu, dan pelatihan.</p><a class="tbl" href="#kontak">Ajukan undangan</a></div><div><div class="topik" id="topik"></div></div></div></section>
 <section class="band" id="program"><div class="isi tengah"><h2>Program yang saya buat</h2><div class="program" id="daftar"></div></div></section>
@@ -105,7 +114,7 @@ footer{margin-top:clamp(56px,8vw,110px);font-size:15px;color:var(--mut)}
    ===================================================================== */
 const DATA = {
   foto: 'foto.webp', // nama file foto, misalnya 'foto.jpg'
-  mengajar: '',    // misalnya 'Bisnis Digital dan Basis Data di Kampus X.'
+  mengajar: 'Bisnis digital di Institut Teknologi dan Bisnis Ahmad Dahlan.', // misalnya 'Bisnis Digital dan Basis Data di Kampus X.'
   layanan: '',     // jenis pemotretan yang dilayani
   whatsapp: '6285218806969', // awali dengan 62, tanpa tanda plus dan spasi
   email: 'mohamadfahmiyusuf@gmail.com',
@@ -114,9 +123,39 @@ const DATA = {
     ['Foto yang membuat produk dilirik', 'Cahaya, latar, dan penataan dengan alat yang sudah dimiliki peserta.'],
     ['Membuat aplikasi dari masalah sehari-hari', 'Cerita di balik SIPANDA, SIBIMTA, dan JagaCuan.']
   ],
+  scholar: '5Tsfj-sAAAAJ', // kode profil Google Scholar
+  // [judul, jurnal, tahun, kode artikel di Google Scholar]
+  // kelompok dengan tutup: true baru terbuka setelah diklik
+  riset: [
+    {nama: 'Perilaku belanja digital', karya: [
+      ['Model loyalitas pelanggan cafe viral berbasis O2O melalui konten TikTok, eWOM, perceived value, dan kepuasan pelanggan', 'Jurnal Bisnis Digital 4 (1)', 2026, 'ye4kPcJQO24C'],
+      ['Faktor-faktor yang mempengaruhi repurchase di Shopee Daffi Hijab Lamongan', 'Jurnal Bisnis Digital 4 (2)', 2026, 'UHK10RUVsp4C'],
+      ['Pengaruh e-satisfaction, e-trust, dan e-service quality terhadap loyalitas digital ShopeePay', 'RIGGS: Journal of Artificial Intelligence and Digital Business 4 (2)', 2025, 'HE397vMXCloC'],
+      ['Meningkatkan repurchase intention melalui keamanan dan kepuasan konsumen: studi kasus marketplace di Indonesia', 'JEBDEKER', 2024, 'pqnbT2bcN3wC'],
+      ['Faktor-faktor yang mempengaruhi repurchase intention pada e-marketplace dengan Extended Expectation Confirmation Model', 'TEKNIKA 12 (1)', 2023, '70eg2SAEIzsC']
+    ]},
+    {nama: 'Teknologi dan keuangan', karya: [
+      ['The role of access to finance in mediating the impact of fintech on startup performance: the moderating role of financial literacy', 'IQTISHADUNA 15 (2)', 2026, 'PR6Y55bgFSsC'],
+      ['Penerapan deep learning berbasis CNN untuk memprediksi perilaku penghindaran pajak wajib pajak badan', 'J-AKSI: Jurnal Akuntansi dan Sistem Informasi 6 (2)', 2025, 'J-pR_7NvFogC'],
+      ['Rancang bangun aplikasi Android informasi gempa dan status gunung berapi dengan web scraping dan parsing', 'Filkom Universitas Brawijaya', 2015, 'vV6vV6tmYwMC']
+    ]},
+    {nama: 'Usaha kecil dan ekonomi', karya: [
+      ['Strategi pemasaran efektif terhadap keputusan pembelian Teh Break di Kota Lamongan', 'Jurnal Syntax Admiration 5 (12)', 2024, 'WA5NYHcadZ8C'],
+      ['Strategi pemasaran konvensional pada usaha mikro dan menengah nata de coco di era digitalisasi', 'Jurnal Ilmiah Ekonomi dan Manajemen 1 (3)', 2023, 'HoB7MX3m0LUC'],
+      ['Dynamics of rice imports in Indonesia: analysis of development, causative factors, impacts and solutions', 'Journal of Economics, Finance and Management Studies 6', 2023, '2P1L_qKh6hAC']
+    ]},
+    {nama: 'Pengabdian masyarakat dan buku', tutup: true, karya: [
+      ['Pemanfaatan artificial intelligence untuk meningkatkan kompetensi SDM dan efektivitas pelayanan publik', 'Jurnal Abdi Masyarakat 9 (2)', 2026, '1yQoGdGgb4wC'],
+      ['Pemberdayaan masyarakat melalui edukasi pencegahan stunting dan pemanfaatan nugget lele', 'Jurnal Pengabdian Masyarakat Bhinneka 4 (4)', 2026, 'ZuybSZzF8UAC'],
+      ['Revitalisasi perpustakaan sekolah untuk meningkatkan literasi dan minat baca peserta didik', 'Jurnal Pengabdian Masyarakat Bhinneka 4 (1)', 2025, 'olpn-zPbct0C'],
+      ['Meningkatkan UMKM melalui sumber daya manusia di era digitalisasi bisnis di Desa Daliwangun', 'Mestaka 3 (6)', 2024, 'a0OBvERweLwC'],
+      ['Pelatihan desain konten sosial media dan dasar-dasar fotografi mobile pada Pimpinan Daerah Aisyiyah Lamongan', 'Martabe 7 (5)', 2024, 'M05iB0D1s5AC'],
+      ['Buku: Manajemen Bisnis Islam', 'CV Widina Media Utama', 2024, 't6usbXjVLHcC']
+    ]}
+  ],
   program: [
     {nama: 'SIPANDA', ket: 'Nilai dan presensi kampus', ikon: 'ikon/sipanda.webp', link: 'https://sipandaa.github.io/', lain: ['Portal mahasiswa', 'https://sipandaa.github.io/?mahasiswa']},
-    {nama: 'SIBIMTA', ket: 'Bimbingan tugas akhir', ikon: 'ikon/sibimta.webp', link: 'https://sibimta.github.io/'},
+    {nama: 'SIBIMTA', ket: 'Bimbingan tugas akhir', ikon: 'ikon/sibimta.webp', link: 'https://sibimta.fahmiyusuf.id/'},
     {nama: 'Autocut Paamiy', ket: 'Editor video mengikuti lagu', ikon: 'ikon/autocut.webp', link: 'https://paamiy.github.io/paamiy-autocut/'},
     {nama: 'JagaCuan', ket: 'Kalkulator harga jual', ikon: 'ikon/jagacuan.svg', link: 'https://jagacuan.vercel.app'}
   ]
@@ -127,6 +166,12 @@ if (DATA.foto) { const g = new Image(); g.alt = 'Foto Fahmi Yusuf'; g.src = DATA
 if (DATA.mengajar) $('mengajar').textContent = DATA.mengajar;
 if (DATA.layanan) { $('layanan').textContent = DATA.layanan; $('layanan').hidden = false; }
 $('topik').innerHTML = DATA.topik.map(t => `<div><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join('');
+const cendekia = 'https://scholar.google.co.id/citations?hl=id&user=' + DATA.scholar;
+$('scholar').href = cendekia;
+$('riset').innerHTML = DATA.riset.map(k => {
+  const isi = `<ul class="karya">${k.karya.map(a => `<li><a href="${cendekia}&view_op=view_citation&citation_for_view=${DATA.scholar}:${a[3]}">${a[0]}</a><span>${a[1]}, ${a[2]}</span></li>`).join('')}</ul>`;
+  return k.tutup ? `<details><summary>${k.nama}</summary>${isi}</details>` : `<div><h3>${k.nama}</h3>${isi}</div>`;
+}).join('');
 $('daftar').innerHTML = DATA.program.map(p => `<div><a href="${p.link}"><img src="${p.ikon}" alt=""><h3>${p.nama}</h3><p>${p.ket}</p></a>${p.lain ? `<a class="lain" href="${p.lain[1]}">${p.lain[0]}</a>` : ''}</div>`).join('');
 const saluran = [];
 if (DATA.whatsapp) saluran.push(['WhatsApp', 'https://wa.me/' + DATA.whatsapp]);
