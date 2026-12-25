@@ -55,6 +55,7 @@ nav a:hover,.teks:hover{color:var(--tbg)}
 .karya{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:20px}
 .alur .karya a{color:var(--ink);font-weight:600;line-height:1.45;text-decoration-color:var(--garis)}
 .alur .karya a:hover{color:var(--tbg)}
+.karya b{font-weight:600}
 .karya span{display:block;margin-top:4px;font-size:16px;line-height:1.5;color:var(--mut)}
 .alur summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-weight:600;color:var(--tbg)}
 .alur summary::after{content:"+";margin-left:10px;font-size:22px;line-height:1}
@@ -95,7 +96,7 @@ footer{margin-top:clamp(56px,8vw,110px);font-size:15px;color:var(--mut)}
 </header>
 <main>
 <section class="band dosen" id="dosen"><div class="isi"><div><h2>Dosen bisnis digital</h2><p>Kelas saya mempertemukan teori bisnis dengan alat digital yang bisa langsung dicoba mahasiswa.</p></div>
-<div class="alur"><div><h3>Mengajar</h3><p id="mengajar">Bisnis digital.</p></div>
+<div class="alur"><div><h3>Mengajar</h3><p id="mengajar">Bisnis digital.</p><details><summary>Riwayat mengajar</summary><ul class="karya" id="riwayat"></ul></details></div>
 <div><h3>Meneliti</h3><p>Transformasi digital dan penciptaan nilai bisnis pada UMKM, tinjauan bibliometrik dan sistematis 2022-2026. <a href="https://github.com/paamiy/slr-transformasi-digital-umkm">Lihat data riset</a></p></div>
 <div><h3>Membimbing</h3><p>Bimbingan skripsi dan artikel tercatat rapi lewat SIBIMTA, program yang saya buat sendiri.</p></div></div></div></section>
 <section class="band dosen" id="penelitian"><div class="isi"><div><h2>Penelitian</h2><p>Artikel, buku, dan pengabdian masyarakat yang saya tulis sendiri dan bersama rekan.</p><a class="teks" id="scholar" href="#">Profil Google Scholar</a></div><div class="alur" id="riset"></div></div></section>
@@ -114,7 +115,16 @@ footer{margin-top:clamp(56px,8vw,110px);font-size:15px;color:var(--mut)}
    ===================================================================== */
 const DATA = {
   foto: 'foto.webp', // nama file foto, misalnya 'foto.jpg'
-  mengajar: 'Bisnis digital di Institut Teknologi dan Bisnis Ahmad Dahlan.', // misalnya 'Bisnis Digital dan Basis Data di Kampus X.'
+  mengajar: 'Dosen tetap program studi Bisnis Digital di Institut Teknologi dan Bisnis Ahmad Dahlan Lamongan. Mata kuliahnya mulai dari kecerdasan buatan dan komputasi awan sampai desain UI/UX.',
+  // [semester, mata kuliah], sumber: PDDikti
+  riwayat: [
+    ['Genap 2025/2026', 'Artificial Intelligence, Design UI/UX, Human and Computer Interaction, Manajemen Proyek Teknologi Informasi'],
+    ['Ganjil 2025/2026', 'Algorithms and Databases, Artificial Intelligence, Cloud Computing, Pengantar Teknologi Informasi, Social Media Analysis'],
+    ['Genap 2024/2025', 'Design UI/UX, Human and Computer Interaction, Manajemen Proyek Teknologi Informasi'],
+    ['Ganjil 2024/2025', 'Cloud Computing, Design Thinking dan Innovation, Social Media Analysis, Supply Chain'],
+    ['Genap 2023/2024', 'Artificial Intelligence, Digital Business Strategy, Mobile Computing, Pemrograman Berbasis Android'],
+    ['Ganjil 2023/2024', 'Algoritma Struktur Data, Artificial Intelligence, Cloud Computing, E-Commerce, Leadership, Metode Numerik']
+  ],
   layanan: '',     // jenis pemotretan yang dilayani
   whatsapp: '6285218806969', // awali dengan 62, tanpa tanda plus dan spasi
   email: 'mohamadfahmiyusuf@gmail.com',
@@ -165,6 +175,7 @@ const $ = i => document.getElementById(i);
 if (DATA.foto) { const g = new Image(); g.alt = 'Foto Fahmi Yusuf'; g.src = DATA.foto; $('foto').replaceWith(g); }
 if (DATA.mengajar) $('mengajar').textContent = DATA.mengajar;
 if (DATA.layanan) { $('layanan').textContent = DATA.layanan; $('layanan').hidden = false; }
+$('riwayat').innerHTML = DATA.riwayat.map(s => `<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('');
 $('topik').innerHTML = DATA.topik.map(t => `<div><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join('');
 const cendekia = 'https://scholar.google.co.id/citations?hl=id&user=' + DATA.scholar;
 $('scholar').href = cendekia;
